@@ -1,3 +1,10 @@
+## [1.2.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.2.0...v1.2.1) (2026-12-05)
+
+### :repeat: Chores
+
+* **deps:** update dependency phpstan/phpstan to ^2.4.0 ([756bdb9](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/756bdb93e7abd98b8cc0c8f946ef1fe01a79ac7f))
+* **deps:** allow PHPUnit 13 beside 11.5 ([7aaaed2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/7aaaed25b01c6432f3c2ae7799835f0c83e5348d))
+
 ## [1.2.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.1.52...v1.2.0) (2026-11-25)
 
 ### :sparkles: Features
