@@ -9,6 +9,7 @@ namespace Koh\SyliusMarkdown\EventListener;
 
 use Koh\SyliusAgentContracts\Context\AgentContext;
 use Koh\SyliusAgentContracts\Provider\ResponseHeaderContributorInterface;
+use Koh\SyliusMarkdown\Negotiation\AcceptParser;
 use Koh\SyliusMarkdown\Renderer\MarkdownResolver;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,6 +24,12 @@ use Symfony\Component\HttpFoundation\Response;
  *
  * Scoped to routes that actually have a provider. Setting Vary: Accept globally
  * fragments the cache for every page that has no Markdown representation at all.
+ *
+ * A successful HTML page on such a route also names its Markdown rendition:
+ * `Link: <url>; rel="alternate"; type="text/markdown"` (RFC 8288), the
+ * discovery hint llms.txt asks for. The rendition is negotiated at the same
+ * URL, built from the channel like the Markdown side's canonical link — never
+ * from the Host header.
  */
 final class VaryAcceptContributor implements ResponseHeaderContributorInterface
 {
@@ -43,6 +50,16 @@ final class VaryAcceptContributor implements ResponseHeaderContributorInterface
         if (!\in_array('Accept', $vary, true)) {
             $vary[] = 'Accept';
             $response->setVary($vary);
+        }
+
+        if (Response::HTTP_OK !== $response->getStatusCode()) {
+            return;
+        }
+
+        $link = \sprintf('<%s>; rel="alternate"; type="%s"', $context->url($request->getPathInfo()), AcceptParser::MARKDOWN);
+        if (!\in_array($link, $response->headers->all('link'), true)) {
+            // Append, never replace: other contributors add Link headers too.
+            $response->headers->set('Link', $link, false);
         }
     }
 }

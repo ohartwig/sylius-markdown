@@ -102,6 +102,54 @@ final class VaryAcceptContributorTest extends TestCase
         self::assertSame(['Accept'], $response->getVary());
     }
 
+    public function testItLinksTheMarkdownAlternate(): void
+    {
+        $response = $this->response('text/html');
+        $response->headers->set('Link', '<https://shop.example.com/.well-known/api-catalog>; rel="api-catalog"');
+
+        $this->contributor(hasProvider: true)->contribute($this->request(), $response, $this->context());
+
+        self::assertSame(
+            [
+                '<https://shop.example.com/.well-known/api-catalog>; rel="api-catalog"',
+                '<https://shop.example.com/products/zigarre>; rel="alternate"; type="text/markdown"',
+            ],
+            $response->headers->all('link'),
+        );
+    }
+
+    /** The link target comes from the channel, not from the Host the client sent. */
+    public function testTheAlternateIgnoresTheRequestHost(): void
+    {
+        $response = $this->response('text/html');
+
+        $this->contributor(hasProvider: true)->contribute(Request::create('https://evil.example/products/zigarre'), $response, $this->context());
+
+        self::assertSame('<https://shop.example.com/products/zigarre>; rel="alternate"; type="text/markdown"', $response->headers->get('Link'));
+    }
+
+    public function testTheAlternateIsNotAddedTwice(): void
+    {
+        $contributor = $this->contributor(hasProvider: true);
+        $response = $this->response('text/html');
+
+        $contributor->contribute($this->request(), $response, $this->context());
+        $contributor->contribute($this->request(), $response, $this->context());
+
+        self::assertCount(1, $response->headers->all('link'));
+    }
+
+    /** An error page has no Markdown rendition; only Vary is set there. */
+    public function testErrorPagesGetNoAlternate(): void
+    {
+        $response = new Response('<html></html>', Response::HTTP_NOT_FOUND, ['Content-Type' => 'text/html']);
+
+        $this->contributor(hasProvider: true)->contribute($this->request(), $response, $this->context());
+
+        self::assertFalse($response->headers->has('Link'));
+        self::assertSame(['Accept'], $response->getVary());
+    }
+
     private function contributor(bool $hasProvider): VaryAcceptContributor
     {
         $providers = $hasProvider
