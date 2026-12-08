@@ -1,3 +1,9 @@
+## [1.3.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.2.2...v1.3.0) (2026-12-08)
+
+### :sparkles: Features
+
+* **markdown:** link HTML pages to their Markdown alternate ([4101b7e](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/4101b7e80738e26d7da43487d705f4e203d7815a))
+
 ## [1.2.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.2.1...v1.2.2) (2026-12-06)
 
 ### :bug: Fixes
