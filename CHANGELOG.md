@@ -1,3 +1,13 @@
+## [1.3.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.3.0...v1.3.1) (2026-12-17)
+
+### :bug: Fixes
+
+* **deps:** update dependency league/html-to-markdown to ^5.2.5 ([a3eb6fa](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/a3eb6fa55653b70a73c8d78396348ba376009a7f))
+
+### :repeat: Continuous Integrations
+
+* GitHub token for the mirror from OpenBao ([29d193b](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/29d193b43f4bc148dc8e5999b401890a8ac665c8))
+
 ## [1.3.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.2.2...v1.3.0) (2026-12-08)
 
 ### :sparkles: Features
