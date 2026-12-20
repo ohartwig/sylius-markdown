@@ -1,3 +1,9 @@
+## [1.4.1](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.0...v1.4.1) (2026-12-20)
+
+### :bug: Fixes
+
+* **deps:** update dependency twig/twig to ^3.32.0 ([e71508d](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/e71508de03b50d177b952384bc9de2cac1ef1fa4))
+
 ## [1.4.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.3.2...v1.4.0) (2026-12-20)
 
 ### :sparkles: Features
