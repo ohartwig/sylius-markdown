@@ -63,7 +63,7 @@ final class KohSyliusMarkdownBundle extends AbstractBundle
             $builder->removeDefinition(Provider\ProductMarkdownProvider::class);
         }
 
-        if (false === ($config['front_matter'] ?? true)) {
+        if (false === $config['front_matter']) {
             $builder->removeDefinition(Renderer\FrontMatterRenderer::class);
         }
 

@@ -92,6 +92,7 @@ final class KohSyliusMarkdownBundleTest extends TestCase
     public function testTurningFrontMatterOffRemovesTheRenderer(): void
     {
         self::assertFalse($this->load(['front_matter' => false])->hasDefinition(FrontMatterRenderer::class));
+        self::assertTrue($this->load(['front_matter' => true])->hasDefinition(FrontMatterRenderer::class));
     }
 
     /**

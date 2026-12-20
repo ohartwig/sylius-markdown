@@ -121,25 +121,24 @@ final class FrontMatterRenderer
      */
     private static function split(string $markdown): array
     {
-        if (!str_starts_with($markdown, "---\n")) {
-            return [null, $markdown];
-        }
-
-        if (1 !== preg_match('/^---\n(.*?\n)?---[ \t]*(?:\n|$)/s', $markdown, $match)) {
+        if (1 !== preg_match('/\A---\n(.*?\n)?---[ \t]*(?:\n|\z)/s', $markdown, $match)) {
             return [null, $markdown];
         }
 
         return [$match[1] ?? '', substr($markdown, \strlen($match[0]))];
     }
 
-    /** @return list<string> */
-    private static function topLevelKeys(string $yaml): array
+    /**
+     * The top-level keys of a YAML fragment, unquoted: lines that start in
+     * column 0 with something other than a comment, a sequence dash or
+     * whitespace and carry a key separator.
+     *
+     * @return list<string>
+     */
+    public static function topLevelKeys(string $yaml): array
     {
         preg_match_all('/^([^\s#\-"\'][^:\n]*?|"[^"\n]+"|\'[^\'\n]+\'):(?:[ \t]|$)/m', $yaml, $matches);
 
-        return array_values(array_unique(array_map(
-            static fn (string $key): string => trim($key, " \t\"'"),
-            $matches[1],
-        )));
+        return array_map(static fn (string $key): string => trim($key, " \t\"'"), $matches[1]);
     }
 }
