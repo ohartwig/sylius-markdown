@@ -1,3 +1,13 @@
+## [1.4.0](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.3.2...v1.4.0) (2026-12-20)
+
+### :sparkles: Features
+
+* YAML front matter from tagged contributors ([3230376](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/3230376f4177b6b7a107e6f5143607d77cdc3030))
+
+### :white_check_mark: Tests
+
+* front-matter renderer logging, clashes and markers ([9ebb805](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/9ebb8054ed09f105c81f4e1d32234b6e0f10bd6f))
+
 ## [1.3.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.3.1...v1.3.2) (2026-12-19)
 
 ### :bug: Fixes
