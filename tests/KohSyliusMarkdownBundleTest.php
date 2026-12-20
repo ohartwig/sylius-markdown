@@ -14,6 +14,7 @@ use Koh\SyliusMarkdown\Negotiation\AcceptParser;
 use Koh\SyliusMarkdown\Provider\HomepageMarkdownProvider;
 use Koh\SyliusMarkdown\Provider\ProductMarkdownProvider;
 use Koh\SyliusMarkdown\Renderer\MarkdownNormalizer;
+use Koh\SyliusMarkdown\Renderer\FrontMatterRenderer;
 use Koh\SyliusMarkdown\Renderer\MarkdownResolver;
 use Koh\SyliusMarkdown\Renderer\TokenEstimator;
 use Koh\SyliusMarkdown\Twig\MarkdownExtension;
@@ -84,6 +85,13 @@ final class KohSyliusMarkdownBundleTest extends TestCase
         yield 'negotiation listener' => [MarkdownNegotiationListener::class];
 
         yield 'vary contributor' => [VaryAcceptContributor::class];
+
+        yield 'front-matter renderer' => [FrontMatterRenderer::class];
+    }
+
+    public function testTurningFrontMatterOffRemovesTheRenderer(): void
+    {
+        self::assertFalse($this->load(['front_matter' => false])->hasDefinition(FrontMatterRenderer::class));
     }
 
     /**

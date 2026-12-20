@@ -42,6 +42,10 @@ final class KohSyliusMarkdownBundle extends AbstractBundle
                     ->defaultTrue()
                     ->info('Serve Markdown for the storefront homepage: the shop and its top categories.')
                 ->end()
+                ->booleanNode('front_matter')
+                    ->defaultTrue()
+                    ->info('Put the YAML front matter of the koh_agent.markdown_front_matter contributors in front of every Markdown response. Without contributors nothing changes.')
+                ->end()
             ->end();
     }
 
@@ -57,6 +61,10 @@ final class KohSyliusMarkdownBundle extends AbstractBundle
 
         if (false === ($config['products'] ?? true)) {
             $builder->removeDefinition(Provider\ProductMarkdownProvider::class);
+        }
+
+        if (false === ($config['front_matter'] ?? true)) {
+            $builder->removeDefinition(Renderer\FrontMatterRenderer::class);
         }
 
         if (false === ($config['homepage'] ?? true)) {

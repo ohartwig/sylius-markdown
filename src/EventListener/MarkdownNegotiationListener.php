@@ -9,6 +9,7 @@ namespace Koh\SyliusMarkdown\EventListener;
 
 use Koh\SyliusAgentContracts\Context\AgentContextFactoryInterface;
 use Koh\SyliusMarkdown\Negotiation\AcceptParser;
+use Koh\SyliusMarkdown\Renderer\FrontMatterRenderer;
 use Koh\SyliusMarkdown\Renderer\MarkdownResolver;
 use Koh\SyliusMarkdown\Renderer\TokenEstimator;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,6 +36,7 @@ final class MarkdownNegotiationListener
         private readonly TokenEstimator $tokenEstimator,
         private readonly int $maxAge = 3600,
         private readonly bool $enabled = true,
+        private readonly ?FrontMatterRenderer $frontMatter = null,
     ) {
     }
 
@@ -62,6 +64,13 @@ final class MarkdownNegotiationListener
         // No representation: fall through to HTML rather than serve an empty 200.
         if (null === $markdown) {
             return;
+        }
+
+        // Keys other bundles contribute (the agent: block of Search for
+        // Agents, say), whatever provider rendered the body. Before the ETag
+        // and the token count, which describe the document as served.
+        if (null !== $this->frontMatter) {
+            $markdown = $this->frontMatter->apply($markdown, $request, $context);
         }
 
         $response = new Response($markdown, Response::HTTP_OK, [

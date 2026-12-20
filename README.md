@@ -30,7 +30,35 @@ koh_markdown:
     max_age: 3600
     products: true      # serve Markdown for product pages
     homepage: true      # serve Markdown for the storefront homepage
+    front_matter: true  # front matter from contributors, see below
 ```
+
+## Front matter from other bundles
+
+Any service implementing
+`Koh\SyliusAgentContracts\Provider\MarkdownFrontMatterContributorInterface`
+(autoconfigured with the tag `koh_agent.markdown_front_matter`, priority orders
+the fragments) adds top-level YAML keys to every Markdown response, whatever
+provider rendered the body. koh/sylius-agent-search uses it for the `agent:`
+block of Search for Agents:
+
+```markdown
+---
+agent:
+  instructions: "Use this search API …"
+  endpoint: "https://shop.example/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+---
+
+# Zigarre
+```
+
+A document that already opens with front matter keeps it and gets the
+fragments inside its block; a key it already sets wins. A fragment that holds
+a `---` or `...` line, is not a top-level mapping or repeats a key an earlier
+fragment set is dropped and logged, and so is one whose contributor throws.
+Without contributors the documents are unchanged.
 
 ## What is covered
 

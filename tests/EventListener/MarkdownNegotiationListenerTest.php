@@ -12,7 +12,9 @@ use Koh\SyliusAgentContracts\Context\AgentContextFactoryInterface;
 use Koh\SyliusAgentContracts\Provider\MarkdownRepresentationProviderInterface;
 use Koh\SyliusMarkdown\EventListener\MarkdownNegotiationListener;
 use Koh\SyliusMarkdown\Negotiation\AcceptParser;
+use Koh\SyliusMarkdown\Renderer\FrontMatterRenderer;
 use Koh\SyliusMarkdown\Renderer\MarkdownResolver;
+use Koh\SyliusAgentContracts\Provider\MarkdownFrontMatterContributorInterface;
 use Koh\SyliusMarkdown\Renderer\TokenEstimator;
 use PHPUnit\Framework\TestCase;
 use Sylius\Component\Core\Model\ChannelInterface;
@@ -152,6 +154,27 @@ final class MarkdownNegotiationListenerTest extends TestCase
         self::assertSame(['Accept'], $response->getVary());
     }
 
+    /**
+     * The front matter is part of the document as served: the ETag and the
+     * token count must describe it, or a cache revalidates against the body
+     * alone and keeps a stale block.
+     */
+    public function testFrontMatterIsPrependedBeforeTheEtagIsComputed(): void
+    {
+        $contributor = new class implements MarkdownFrontMatterContributorInterface {
+            public function frontMatter(Request $request, AgentContext $context): ?string
+            {
+                return 'agent:'."\n".'  endpoint: "'.$context->url('/.well-known/search').'?q={query}"'."\n";
+            }
+        };
+
+        $response = $this->dispatch('text/markdown', markdown: "# Zigarre\n", frontMatter: new FrontMatterRenderer([$contributor]))->getResponse();
+
+        $expected = "---\nagent:\n  endpoint: \"https://shop.example.com/.well-known/search?q={query}\"\n---\n\n# Zigarre\n";
+        self::assertSame($expected, $response?->getContent());
+        self::assertSame('"'.hash('xxh128', $expected).'"', $response->getEtag());
+    }
+
     private function dispatch(
         string $accept,
         ?string $markdown,
@@ -161,6 +184,7 @@ final class MarkdownNegotiationListenerTest extends TestCase
         ?string $ifNoneMatch = null,
         bool $withSessionCookie = false,
         ?string $spoofedHost = null,
+        ?FrontMatterRenderer $frontMatter = null,
     ): RequestEvent {
         $request = Request::create('/products/zigarre', $method);
         $request->headers->set('Accept', $accept);
@@ -181,6 +205,7 @@ final class MarkdownNegotiationListenerTest extends TestCase
             new TokenEstimator(),
             3600,
             $enabled,
+            $frontMatter,
         );
 
         $event = new RequestEvent($this->createMock(HttpKernelInterface::class), $request, $requestType);
