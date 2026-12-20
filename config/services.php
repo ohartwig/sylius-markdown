@@ -12,6 +12,7 @@ use Koh\SyliusMarkdown\Negotiation\AcceptParser;
 use Koh\SyliusMarkdown\Provider\HomepageMarkdownProvider;
 use Koh\SyliusMarkdown\Provider\ProductMarkdownProvider;
 use Koh\SyliusMarkdown\Renderer\MarkdownNormalizer;
+use Koh\SyliusMarkdown\Renderer\FrontMatterRenderer;
 use Koh\SyliusMarkdown\Renderer\MarkdownResolver;
 use Koh\SyliusMarkdown\Renderer\TokenEstimator;
 use Koh\SyliusMarkdown\Twig\MarkdownExtension;
@@ -33,6 +34,15 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set(MarkdownResolver::class)
         ->args([tagged_iterator('koh_agent.markdown')])
+        ->public();
+
+    // Every front-matter contributor, from any bundle; the tag is
+    // autoconfigured by koh/sylius-agent-contracts.
+    $services->set(FrontMatterRenderer::class)
+        ->args([
+            tagged_iterator('koh_agent.markdown_front_matter'),
+            service('logger')->nullOnInvalid(),
+        ])
         ->public();
 
     $services->set(ProductMarkdownProvider::class)
@@ -61,6 +71,7 @@ return static function (ContainerConfigurator $container): void {
             service(TokenEstimator::class),
             param('koh_markdown.max_age'),
             param('koh_markdown.enabled'),
+            service(FrontMatterRenderer::class)->nullOnInvalid(),
         ])
         ->tag('kernel.event_listener', [
             'event' => 'kernel.request',
