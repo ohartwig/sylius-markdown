@@ -33,7 +33,7 @@
         "symfony/event-dispatcher": "^7.4 || ^8.0",
         "symfony/http-foundation": "^7.4 || ^8.0",
         "symfony/http-kernel": "^7.4 || ^8.0",
-        "twig/twig": "^3.32.0"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "koh/dev-sylius": "^1.0",
