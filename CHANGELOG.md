@@ -1,3 +1,9 @@
+## [1.4.3](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.2...v1.4.3) (2026-12-23)
+
+### :repeat: Chores
+
+* **deps:** update dependency phpstan/phpstan to ^2.4.1 ([7d56a3f](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/7d56a3f054d0dffdd716edb5c5e136ae765e456e))
+
 ## [1.4.2](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.1...v1.4.2) (2026-12-21)
 
 ### :bug: Fixes
