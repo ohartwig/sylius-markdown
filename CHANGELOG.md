@@ -1,3 +1,14 @@
+## [1.4.5](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.4...v1.4.5) (2026-12-29)
+
+### :bug: Fixes
+
+* **deps:** update dependency league/html-to-markdown to ^5.2.8 [security] ([20b26ee](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/20b26eef8a3a30badc0b8b13916c4427b58659ed))
+
+### :repeat: Continuous Integrations
+
+* drop the packagist-submit include ([8f2789b](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/8f2789b4ba28981e26540aac16b0523dceaacd9c))
+* clear the sample shop name that blocks the GitHub mirror ([34fdb41](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/34fdb41f8c5198bf5dfc5ccc0f71039bb9364017))
+
 ## [1.4.4](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.3...v1.4.4) (2026-12-23)
 
 ### :bug: Fixes
