@@ -1,3 +1,9 @@
+## [1.4.8](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.7...v1.4.8) (2027-01-02)
+
+### :bug: Fixes
+
+* **deps:** update dependency league/html-to-markdown to ^5.4.0 ([652b45f](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/commit/652b45fa51aad05002fb93c66e986907db236e39))
+
 ## [1.4.7](https://git.ole-hartwig.eu/ai-ready-platform/platform/sylius-markdown/compare/v1.4.6...v1.4.7) (2026-12-30)
 
 ### :bug: Fixes
